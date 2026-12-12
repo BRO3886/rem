@@ -14,18 +14,11 @@ metadata:
 
 rem is a single-binary Go CLI that reads and writes the Apple Reminders database in under 200ms via EventKit (cgo). Every `rem` invocation is fast and safe to run.
 
-## Current time (do not guess, use these values)
+## Relative time
 
-- Today: !`date +"%A, %B %-d, %Y"`
-- ISO date: !`date +"%Y-%m-%d"`
-- Local time: !`date +"%H:%M %Z"`
-- Day of week: !`date +"%A"`
-- Tomorrow (ISO): !`date -v+1d +"%Y-%m-%d"`
-- Next Friday (ISO, always forward): !`date -v+1d -v+fri +"%Y-%m-%d"`
+**Pass relative dates like "tomorrow", "next friday", "end of week" or "yesterday" to rem as written. rem resolves them against the system clock. Don't work out today's date from training data.**
 
-**When the user says relative dates like "tomorrow", "next friday", "end of week", or "last tuesday", resolve them against the values above before calling rem.** Don't ask the user "what is today" and don't guess from training data.
-
-rem's `--due` flag accepts natural language directly (see [references/dates.md](references/dates.md)), so in many cases you can pass the user's phrase through verbatim. But if the user asks something ambiguous ("what was I supposed to do yesterday?"), use the ISO date above and query rem with `--due-before` / `--due-after` against an exact date.
+`--due`, `--due-before` and `--due-after` all accept natural language (see [references/dates.md](references/dates.md)). For "what was I supposed to do yesterday?", run `rem list --due-after yesterday --due-before today`. If rem rejects a phrase (it doesn't parse "last tuesday", for example), the error lists the forms it accepts. Rephrase into one of them, or use an exact `YYYY-MM-DD` date.
 
 ## When to use this skill
 

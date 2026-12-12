@@ -97,3 +97,75 @@ func TestDropDueTimeAlarms(t *testing.T) {
 		t.Error("no zero-offset alarm left, dropped should be false")
 	}
 }
+
+func TestDropAlarmsForAllDay(t *testing.T) {
+	due := time.Date(2026, 9, 30, 0, 0, 0, 0, time.Local)
+	atDue := reminder.Alarm{RelativeOffset: 0}
+	early := reminder.Alarm{RelativeOffset: -15 * time.Minute}
+	hourEarly := reminder.Alarm{RelativeOffset: -time.Hour}
+
+	tests := []struct {
+		name       string
+		r          reminder.Reminder
+		updates    map[string]any
+		wantKey    bool
+		wantAlarms []reminder.Alarm
+	}{
+		{
+			name:       "timed to all-day drops the at-due alarm",
+			r:          reminder.Reminder{DueDate: &due, Alarms: []reminder.Alarm{atDue, early}},
+			updates:    map[string]any{"due_all_day": true},
+			wantKey:    true,
+			wantAlarms: []reminder.Alarm{early},
+		},
+		{
+			name:    "timed to all-day with only the at-due alarm clears alarms",
+			r:       reminder.Reminder{DueDate: &due, Alarms: []reminder.Alarm{atDue}},
+			updates: map[string]any{"due_all_day": true},
+			wantKey: true,
+		},
+		{
+			name:       "pending alarm updates are filtered, not the stored alarms",
+			r:          reminder.Reminder{DueDate: &due, Alarms: []reminder.Alarm{early}},
+			updates:    map[string]any{"due_all_day": true, "alarms": []reminder.Alarm{atDue, hourEarly}},
+			wantKey:    true,
+			wantAlarms: []reminder.Alarm{hourEarly},
+		},
+		{
+			name:    "already all-day is left alone",
+			r:       reminder.Reminder{DueDate: &due, AllDay: true, Alarms: []reminder.Alarm{atDue}},
+			updates: map[string]any{"due_all_day": true},
+		},
+		{
+			name:    "staying timed is left alone",
+			r:       reminder.Reminder{DueDate: &due, Alarms: []reminder.Alarm{atDue}},
+			updates: map[string]any{"due_all_day": false},
+		},
+		{
+			name:    "no at-due alarm means no change",
+			r:       reminder.Reminder{DueDate: &due, Alarms: []reminder.Alarm{early}},
+			updates: map[string]any{"due_all_day": true},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			dropAlarmsForAllDay(&tt.r, tt.updates)
+			v, ok := tt.updates["alarms"]
+			if ok != tt.wantKey {
+				t.Fatalf("alarms key present = %v, want %v (updates %+v)", ok, tt.wantKey, tt.updates)
+			}
+			if !ok {
+				return
+			}
+			got, _ := v.([]reminder.Alarm)
+			if len(got) != len(tt.wantAlarms) {
+				t.Fatalf("alarms = %+v, want %+v", got, tt.wantAlarms)
+			}
+			for i := range got {
+				if got[i].RelativeOffset != tt.wantAlarms[i].RelativeOffset {
+					t.Errorf("alarms[%d] = %+v, want %+v", i, got[i], tt.wantAlarms[i])
+				}
+			}
+		})
+	}
+}

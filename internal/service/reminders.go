@@ -89,7 +89,7 @@ func (s *ReminderService) GetReminder(id string) (*reminder.Reminder, error) {
 		if amb := ambiguousIDError(err); amb != nil {
 			return nil, amb
 		}
-		return nil, fmt.Errorf("reminder not found: %s", id)
+		return nil, fmt.Errorf("reminder not found: %s: %w", id, err)
 	}
 	return fromEventKitReminder(r), nil
 }

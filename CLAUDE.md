@@ -64,6 +64,7 @@ Release steps in order — do not skip or reorder:
 - **CRITICAL: Tag before build.** `make release` uses `git describe --tags` to embed the version. Tag first or the binary gets a dirty version string.
 - **Always use `make release`** — produces a `.tar.gz` that preserves execute permissions (HTTP downloads strip +x from raw binaries)
 - No CI release workflow — macOS runners are too expensive for free tier
+- **Deployment target is macOS 13.0 (#74)**: `CGO_ENV` in the Makefile sets `MACOSX_DEPLOYMENT_TARGET` and `-mmacosx-version-min` for build, install and release (both arches). Without it, clang targets the build host's macOS (v0.12.1 shipped with minos 26.0 and a hard link to `_LocationEssentials.framework`). `-Werror=unguarded-availability-new` fails the build on an unguarded call to an API newer than 13. All linked frameworks exist on 13, so nothing needs `-weak_framework`. Check a release with `otool -l bin/rem | grep -A4 LC_BUILD_VERSION` (minos 13.0) and `otool -L`. A plain `go build` / `go install` outside make still targets the host.
 
 ## Agent Skills
 - `rem skills install/uninstall/status` manages embedded agent skill files

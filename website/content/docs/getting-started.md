@@ -16,7 +16,7 @@ sitemap:
 
 ## Requirements
 
-- **macOS 10.12+** (Sierra or later)
+- **macOS 13+** (Ventura or later)
 - **Go 1.21+** (for building from source)
 - **Xcode Command Line Tools** (provides clang and framework headers for cgo)
 

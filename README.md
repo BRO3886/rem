@@ -70,7 +70,7 @@ make build
 
 ## Requirements
 
-- macOS 13+ (uses EventKit + private ReminderKit bridge for all reads and writes via go-eventkit, AppleScript only for default list name query)
+- macOS 13+ (uses EventKit + private ReminderKit bridge for all reads and writes via go-eventkit, AppleScript only for default list name query). Prebuilt binaries for v0.9.0 to v0.12.0 need macOS 15+, and v0.12.1 needs macOS 26 ([#74](https://github.com/BRO3886/rem/issues/74)). Later releases target macOS 13.
 - Xcode Command Line Tools (for building from source — cgo/clang + framework headers)
 - First run will prompt for Reminders app access in System Settings > Privacy & Security
 

@@ -50,4 +50,3 @@ func (e *Executor) RunContext(ctx context.Context, script string) (string, error
 
 	return strings.TrimSpace(stdout.String()), nil
 }
-

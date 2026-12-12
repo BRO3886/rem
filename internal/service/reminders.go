@@ -531,7 +531,7 @@ func fromEventKitRecurrenceEnd(end *eventkit.RecurrenceEnd) *reminder.Recurrence
 func (s *ReminderService) recurrenceRulesWithEnd(id string, end *reminder.RecurrenceEnd) ([]eventkit.RecurrenceRule, error) {
 	current, err := s.client.Reminder(id)
 	if err != nil {
-		return nil, fmt.Errorf("reminder not found: %s", id)
+		return nil, fmt.Errorf("reading recurrence of reminder %s: %w", id, err)
 	}
 	if len(current.RecurrenceRules) == 0 {
 		return nil, fmt.Errorf("reminder does not repeat — set --repeat to add a recurrence")

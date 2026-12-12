@@ -222,6 +222,113 @@ func TestParseRecurrenceDisplayNames(t *testing.T) {
 	}
 }
 
+func TestParseRepeatUntil(t *testing.T) {
+	t.Run("date runs through the end of that day", func(t *testing.T) {
+		end, err := parseRepeatUntil("2026-10-10")
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		if end == nil || end.EndDate == nil {
+			t.Fatalf("expected an end date, got %+v", end)
+		}
+		want := time.Date(2026, 10, 10, 23, 59, 59, 0, time.Local)
+		if !end.EndDate.Equal(want) {
+			t.Errorf("end date: got %v, want %v", *end.EndDate, want)
+		}
+		if end.OccurrenceCount != 0 {
+			t.Errorf("occurrence count: got %d, want 0", end.OccurrenceCount)
+		}
+	})
+
+	t.Run("time of day is ignored", func(t *testing.T) {
+		end, err := parseRepeatUntil("2026-10-10 08:00")
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		want := time.Date(2026, 10, 10, 23, 59, 59, 0, time.Local)
+		if !end.EndDate.Equal(want) {
+			t.Errorf("end date: got %v, want %v", *end.EndDate, want)
+		}
+	})
+
+	t.Run("none clears the end", func(t *testing.T) {
+		for _, input := range []string{"none", "NONE", " none "} {
+			end, err := parseRepeatUntil(input)
+			if err != nil {
+				t.Fatalf("unexpected error for %q: %v", input, err)
+			}
+			if end != nil {
+				t.Errorf("expected nil end for %q, got %+v", input, end)
+			}
+		}
+	})
+
+	t.Run("invalid date", func(t *testing.T) {
+		if _, err := parseRepeatUntil("not a date"); err == nil {
+			t.Error("expected error, got nil")
+		}
+	})
+}
+
+func TestParseRepeatUntilEdgeCases(t *testing.T) {
+	ny, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		t.Fatalf("loading America/New_York: %v", err)
+	}
+	// Tuesday, Sep 29 2026, 23:30 in New York.
+	now := time.Date(2026, 9, 29, 23, 30, 0, 0, ny)
+
+	tests := []struct {
+		name  string
+		input string
+		want  time.Time
+	}{
+		{"tomorrow from late evening is the next day", "tomorrow", time.Date(2026, 9, 30, 23, 59, 59, 0, ny)},
+		{"weekday name", "friday", time.Date(2026, 10, 2, 23, 59, 59, 0, ny)},
+		{"today keeps today even near midnight", "today", time.Date(2026, 9, 29, 23, 59, 59, 0, ny)},
+		{"year end", "2026-12-31", time.Date(2026, 12, 31, 23, 59, 59, 0, ny)},
+		{"leap day", "2028-02-29", time.Date(2028, 2, 29, 23, 59, 59, 0, ny)},
+		{"DST starts (23-hour day)", "2027-03-14", time.Date(2027, 3, 14, 23, 59, 59, 0, ny)},
+		{"DST ends (25-hour day)", "2026-11-01", time.Date(2026, 11, 1, 23, 59, 59, 0, ny)},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			end, err := parseRepeatUntilAt(tt.input, now)
+			if err != nil {
+				t.Fatalf("parseRepeatUntilAt(%q) error: %v", tt.input, err)
+			}
+			if end == nil || end.EndDate == nil {
+				t.Fatalf("parseRepeatUntilAt(%q) = %+v, want an end date", tt.input, end)
+			}
+			if !end.EndDate.Equal(tt.want) {
+				t.Errorf("parseRepeatUntilAt(%q) = %v, want %v", tt.input, *end.EndDate, tt.want)
+			}
+		})
+	}
+
+	for _, input := range []string{"2026-02-30", "2027-02-29", "2026-13-01"} {
+		if _, err := parseRepeatUntilAt(input, now); err == nil {
+			t.Errorf("parseRepeatUntilAt(%q) = nil error, want invalid date", input)
+		}
+	}
+}
+
+func TestParseRepeatCount(t *testing.T) {
+	end, err := parseRepeatCount(7)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if end.OccurrenceCount != 7 || end.EndDate != nil {
+		t.Errorf("got %+v, want OccurrenceCount=7 and no EndDate", end)
+	}
+
+	for _, n := range []int{0, -1} {
+		if _, err := parseRepeatCount(n); err == nil {
+			t.Errorf("expected error for count %d, got nil", n)
+		}
+	}
+}
+
 func TestUnflagFilter(t *testing.T) {
 	t.Run("shows incomplete reminders", func(t *testing.T) {
 		f := unflagFilter("")

@@ -321,10 +321,14 @@ func parseRecurrence(input string) (reminder.RecurrenceRule, error) {
 // recurrence runs through the end of that day, matching the date-only
 // "End Repeat" picker in Reminders.app. "none" means the recurrence never ends.
 func parseRepeatUntil(input string) (*reminder.RecurrenceEnd, error) {
+	return parseRepeatUntilAt(input, time.Now())
+}
+
+func parseRepeatUntilAt(input string, now time.Time) (*reminder.RecurrenceEnd, error) {
 	if strings.TrimSpace(strings.ToLower(input)) == "none" {
 		return nil, nil
 	}
-	t, err := parseDate(input)
+	t, err := parseDateAt(input, now, 9)
 	if err != nil {
 		return nil, fmt.Errorf("invalid --repeat-until date: %w", err)
 	}

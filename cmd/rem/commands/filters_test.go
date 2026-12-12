@@ -270,6 +270,49 @@ func TestParseRepeatUntil(t *testing.T) {
 	})
 }
 
+func TestParseRepeatUntilEdgeCases(t *testing.T) {
+	ny, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		t.Fatalf("loading America/New_York: %v", err)
+	}
+	// Tuesday, Sep 29 2026, 23:30 in New York.
+	now := time.Date(2026, 9, 29, 23, 30, 0, 0, ny)
+
+	tests := []struct {
+		name  string
+		input string
+		want  time.Time
+	}{
+		{"tomorrow from late evening is the next day", "tomorrow", time.Date(2026, 9, 30, 23, 59, 59, 0, ny)},
+		{"weekday name", "friday", time.Date(2026, 10, 2, 23, 59, 59, 0, ny)},
+		{"today keeps today even near midnight", "today", time.Date(2026, 9, 29, 23, 59, 59, 0, ny)},
+		{"year end", "2026-12-31", time.Date(2026, 12, 31, 23, 59, 59, 0, ny)},
+		{"leap day", "2028-02-29", time.Date(2028, 2, 29, 23, 59, 59, 0, ny)},
+		{"DST starts (23-hour day)", "2027-03-14", time.Date(2027, 3, 14, 23, 59, 59, 0, ny)},
+		{"DST ends (25-hour day)", "2026-11-01", time.Date(2026, 11, 1, 23, 59, 59, 0, ny)},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			end, err := parseRepeatUntilAt(tt.input, now)
+			if err != nil {
+				t.Fatalf("parseRepeatUntilAt(%q) error: %v", tt.input, err)
+			}
+			if end == nil || end.EndDate == nil {
+				t.Fatalf("parseRepeatUntilAt(%q) = %+v, want an end date", tt.input, end)
+			}
+			if !end.EndDate.Equal(tt.want) {
+				t.Errorf("parseRepeatUntilAt(%q) = %v, want %v", tt.input, *end.EndDate, tt.want)
+			}
+		})
+	}
+
+	for _, input := range []string{"2026-02-30", "2027-02-29", "2026-13-01"} {
+		if _, err := parseRepeatUntilAt(input, now); err == nil {
+			t.Errorf("parseRepeatUntilAt(%q) = nil error, want invalid date", input)
+		}
+	}
+}
+
 func TestParseRepeatCount(t *testing.T) {
 	end, err := parseRepeatCount(7)
 	if err != nil {

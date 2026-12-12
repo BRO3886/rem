@@ -5,7 +5,7 @@ go 1.24.5
 toolchain go1.26.10
 
 require (
-	github.com/BRO3886/go-eventkit v0.13.0
+	github.com/BRO3886/go-eventkit v0.17.0
 	github.com/charmbracelet/huh v0.8.0
 	github.com/charmbracelet/x/term v0.2.1
 	github.com/fatih/color v1.18.0

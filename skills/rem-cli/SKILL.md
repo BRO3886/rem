@@ -16,9 +16,9 @@ rem is a single-binary Go CLI that reads and writes the Apple Reminders database
 
 ## Relative time
 
-**When the user says relative dates like "tomorrow", "next friday", "end of week", or "last tuesday", use the `--due` flag. Don't guess from training data.**
+**Pass relative dates like "tomorrow", "next friday", "end of week" or "yesterday" to rem as written. rem resolves them against the system clock. Don't work out today's date from training data.**
 
-rem's `--due` flag accepts natural language directly (see [references/dates.md](references/dates.md)), so in many cases you can pass the user's phrase through verbatim.
+`--due`, `--due-before` and `--due-after` all accept natural language (see [references/dates.md](references/dates.md)). For "what was I supposed to do yesterday?", run `rem list --due-after yesterday --due-before today`. If rem rejects a phrase (it doesn't parse "last tuesday", for example), the error lists the forms it accepts. Rephrase into one of them, or use an exact `YYYY-MM-DD` date.
 
 ## When to use this skill
 

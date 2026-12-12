@@ -4,16 +4,26 @@ COMMIT=$(shell git rev-parse --short HEAD 2>/dev/null || echo "none")
 BUILD_TIME=$(shell date -u +"%Y-%m-%dT%H:%M:%SZ")
 LDFLAGS=-ldflags "-X main.version=$(VERSION) -X main.commit=$(COMMIT) -X main.buildTime=$(BUILD_TIME)"
 
+# Without an explicit deployment target, clang targets the build host's macOS,
+# so binaries built on a new Mac refuse to start on older ones (#74), and newer
+# SDKs link frameworks such as _LocationEssentials that only exist on macOS 26.
+# The unguarded-availability error stops the build if the cgo bridge calls an
+# API newer than MACOS_MIN without an @available check.
+MACOS_MIN=13.0
+CGO_ENV=MACOSX_DEPLOYMENT_TARGET=$(MACOS_MIN) \
+	CGO_CFLAGS="-O2 -g -mmacosx-version-min=$(MACOS_MIN) -Werror=unguarded-availability-new" \
+	CGO_LDFLAGS="-mmacosx-version-min=$(MACOS_MIN)"
+
 .PHONY: all build install test clean lint fmt help completions release indexnow
 
 all: build
 
 build: ## Build the binary (includes EventKit via cgo)
 	@mkdir -p bin
-	go build $(LDFLAGS) -o bin/$(BINARY_NAME) ./cmd/rem/
+	$(CGO_ENV) go build $(LDFLAGS) -o bin/$(BINARY_NAME) ./cmd/rem/
 
 install: build ## Install the binary to $GOPATH/bin
-	go install $(LDFLAGS) ./cmd/rem/
+	$(CGO_ENV) go install $(LDFLAGS) ./cmd/rem/
 
 test: ## Run tests
 	go test ./... -v
@@ -31,7 +41,7 @@ release: ## Build release tarballs for GitHub upload (arm64 + amd64)
 	@mkdir -p bin
 	@for arch in arm64 amd64; do \
 		echo "Building rem-darwin-$$arch..."; \
-		CGO_ENABLED=1 GOARCH=$$arch go build $(LDFLAGS) -o bin/rem ./cmd/rem/; \
+		$(CGO_ENV) CGO_ENABLED=1 GOARCH=$$arch go build $(LDFLAGS) -o bin/rem ./cmd/rem/ || exit 1; \
 		chmod +x bin/rem; \
 		tar -czf bin/rem-darwin-$$arch.tar.gz -C bin rem; \
 		rm bin/rem; \

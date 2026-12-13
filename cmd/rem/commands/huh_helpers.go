@@ -6,6 +6,7 @@ import (
 
 	"github.com/BRO3886/rem/internal/reminder"
 	"github.com/charmbracelet/huh"
+	"github.com/charmbracelet/x/term"
 )
 
 // huhTheme returns the shared huh theme used across all interactive commands.
@@ -15,11 +16,14 @@ func huhTheme() *huh.Theme {
 
 // isTTY returns true if stdin is a terminal.
 func isTTY() bool {
-	fi, err := os.Stdin.Stat()
-	if err != nil {
-		return false
-	}
-	return fi.Mode()&os.ModeCharDevice != 0
+	return isTTYFile(os.Stdin)
+}
+
+// isTTYFile asks the terminal driver rather than checking for a character
+// device: /dev/null is a character device, so "rem skills install </dev/null"
+// used to try to prompt and fail with "could not open a new TTY".
+func isTTYFile(f *os.File) bool {
+	return term.IsTerminal(f.Fd())
 }
 
 // requireInteractive returns an error if stdin is not a TTY.

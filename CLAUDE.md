@@ -72,7 +72,7 @@ Release steps in order — do not skip or reorder:
 - `internal/skills/` handles install/uninstall logic, `internal/update/` handles background update checks
 - Background update check runs in a goroutine during `PersistentPreRun`, prints notice in `PersistentPostRun`
 - `REM_NO_UPDATE_CHECK=1` disables update checks; also skipped for dev builds, json output, non-TTY, meta commands
-- `rem skills install` shows a TTY-only confirmation (`confirmInstall()` in `cmd/rem/commands/skills.go`) and supports `--dry-run` to list files without writing. Gate is `isTTY()`, not `--agent` — `--agent claude` on a TTY still prompts; piped/CI invocations skip it
+- `rem skills install` shows a TTY-only confirmation (`confirmInstall()` in `cmd/rem/commands/skills.go`) and supports `--dry-run` to list files without writing. Gate is `isTTY()`, not `--agent` — `--agent claude` on a TTY still prompts; piped/CI invocations skip it. `isTTY()` asks the terminal driver (`charmbracelet/x/term`), not `ModeCharDevice`: `/dev/null` is a character device, and treating it as a TTY made prompts fail with "could not open a new TTY"
 
 ## Conventions
 - Short IDs displayed as first 8 chars of full `x-apple-reminder://UUID` ID

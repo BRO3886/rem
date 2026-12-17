@@ -102,6 +102,7 @@ EventKit's `EKReminder` does not expose flagged state, the real URL field, or ha
 - **Flagged** — read via KVC (`valueForKey:@"flagged"` on `REMReminder`), write via `REMSaveRequest` → `flaggedContext.setFlagged:`
 - **URL attachments** — write via `REMSaveRequest` → `attachmentContext.setURLAttachmentWithURL:`
 - **Tags** — read via KVC (`valueForKey:@"hashtags"` on `REMReminder`), write via `REMSaveRequest` → `hashtagContext.addHashtagWithType:name:`
+- **Subtasks** — read/write `parentID` via ReminderKit (one level deep, same list only; EventKit exposes no subtask API)
 - **List sharing state** — read via KVC on `REMList` (`isShared`, `sharedToMe`, `isOwnedByMe`); EventKit exposes no sharing information for reminder lists
 
 All private API calls are guarded by `respondsToSelector:` checks and complete in under 200ms. Tags degrade gracefully — if the private API becomes unavailable, the reminder is created/updated without tags and a warning is printed. Flagged and URL operations also degrade cleanly, and lists simply report as unshared.
@@ -147,21 +148,23 @@ internal/
 
 ## Dependencies
 
-rem uses five external Go dependencies:
+rem uses six external Go dependencies:
 
 | Package | Purpose |
 |---------|---------|
-| `BRO3886/go-eventkit` v0.12.0+ | Native EventKit bindings (cgo + ObjC, reads AND writes). Includes the private ReminderKit bridge for flagged state, URL attachments, hashtags, and list sharing state. |
+| `BRO3886/go-eventkit` v0.17.0+ | Native EventKit bindings (cgo + ObjC, reads AND writes). Includes all-day due dates, geofence location alarms, and the private ReminderKit bridge for flagged state, URL attachments, hashtags, subtasks, and list sharing state. |
 | `spf13/cobra` | CLI framework (commands, flags, help) |
 | `olekukonko/tablewriter` | Terminal table formatting |
 | `fatih/color` | Terminal colors |
 | `charmbracelet/huh` | Interactive forms for all `-i` modes |
+| `charmbracelet/x/term` | Real TTY detection (avoids treating `/dev/null` as interactive) |
 
 System frameworks linked via cgo (through go-eventkit):
 
 | Framework | Purpose |
 |-----------|---------|
 | `EventKit` | macOS native reminder store access |
+| `CoreLocation` | Geofence coordinates for location-based reminders |
 | `Foundation` | Objective-C runtime and utilities |
 
 ## Design decisions
@@ -179,4 +182,4 @@ Date parsing uses the shared `dateparser` package from `go-eventkit`. This provi
 
 ### Prefix-matched IDs
 
-Reminder IDs are UUIDs in the format `x-apple-reminder://UUID`. rem strips the prefix and displays only the first 8 characters. Users can pass any unique prefix to commands — matching is case-insensitive.
+Reminder IDs are UUIDs in the format `x-apple-reminder://UUID`. rem strips the prefix and displays only the first 8 characters. Users can pass any unique prefix to commands — matching is case-insensitive. A prefix that matches more than one reminder returns an error listing all matching candidates; rem never guesses.

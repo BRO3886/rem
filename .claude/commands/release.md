@@ -35,11 +35,12 @@ go test ./...
 
 All tests must pass. Do not proceed if any test fails.
 
-## Step 3: Tag FIRST, Then Build
+## Step 3: Push Main, Tag FIRST, Then Build
 
-**CRITICAL: The tag MUST be created BEFORE building.** The Makefile uses `git describe --tags` to embed the version string in the binary. If you build before tagging, the binary will report the wrong version (e.g., `v0.5.0-2-gae75da9` instead of `v0.6.0`).
+**CRITICAL: Push `main` before tagging, and tag BEFORE building.** Tagging an unpushed commit leaves remote `main` behind, and the Makefile uses `git describe --tags` to embed the version string in the binary. If you build before tagging, the binary will report the wrong version (e.g., `v0.5.0-2-gae75da9` instead of `v0.6.0`).
 
 ```bash
+git push origin main
 git tag v<VERSION>
 git push origin v<VERSION>
 ```
@@ -104,6 +105,16 @@ EOF
 - <bullet>
 
 ## Install / Update
+
+Recommended — Homebrew:
+
+```bash
+brew upgrade rem-cli
+```
+
+First time? `brew tap BRO3886/tap && brew install rem-cli`.
+
+Or via the install script:
 
 ```bash
 curl -fsSL https://rem.sidv.dev/install | bash

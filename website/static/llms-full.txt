@@ -4,38 +4,44 @@ rem is an open-source command-line interface for macOS Reminders, written in Go.
 
 - GitHub: https://github.com/BRO3886/rem
 - Website: https://rem.sidv.dev/
-- Install: curl -fsSL https://rem.sidv.dev/install | bash
+- Homebrew: brew tap BRO3886/tap && brew install rem-cli
+- Install script: curl -fsSL https://rem.sidv.dev/install | bash
 - Go module: github.com/BRO3886/rem
 - License: MIT
 - Author: Siddharth Verma (https://sidv.dev)
-- macOS only (requires macOS 10.12+, EventKit framework)
+- macOS only (requires macOS 13+, EventKit framework)
 
 
 ## Installation
 
-### Recommended (install script)
-curl -fsSL https://rem.sidv.dev/install | bash
+### Homebrew (recommended)
+brew tap BRO3886/tap
+brew install rem-cli
 
-### Go install (requires Go + Xcode CLT)
+### Install script (no sudo)
+curl -fsSL https://rem.sidv.dev/install | bash
+# Installs to ~/.local/bin (override with INSTALL_DIR=...)
+
+### Go install (requires Go 1.24+ & Xcode CLT)
 go install github.com/BRO3886/rem/cmd/rem@latest
 
 ### Manual (from GitHub Releases)
 curl -LO https://github.com/BRO3886/rem/releases/latest/download/rem-darwin-arm64.tar.gz
 tar xzf rem-darwin-arm64.tar.gz
-sudo mv rem /usr/local/bin/rem
+mkdir -p ~/.local/bin && mv rem ~/.local/bin/rem
 # Use rem-darwin-amd64.tar.gz for Intel Macs
 
 
 ## Commands (all 20)
 
-rem add "title" [--due DATE] [--priority high|medium|low|none] [--list NAME] [--notes TEXT] [--url URL] [--flagged] [--remind-me DURATION] [--silent] [--repeat PATTERN] [-i]
+rem add "title" [--due DATE] [--all-day] [--priority high|medium|low|none] [--list NAME] [--notes TEXT] [--url URL] [-F/--flagged] [-t/--tags TAGS] [-r/--remind-me DURATION] [--silent] [--location "LAT,LNG"] [--radius METERS] [--on-arrive|--on-leave] [--repeat PATTERN] [--repeat-until DATE|--repeat-count N] [-i]
 rem list [--list NAME] [--incomplete] [--completed] [--flagged] [--due-before DATE] [--due-after DATE] [-s QUERY]
 rem show ID
-rem update ID [--title TEXT] [--due DATE] [--priority LEVEL] [--notes TEXT] [--url URL] [--flagged] [--remind-me DURATION] [--repeat PATTERN] [--list NAME] [-i]
-rem complete ID
-rem uncomplete ID
-rem flag ID
-rem unflag ID
+rem update ID [-t/--title TEXT] [--due DATE|none] [--all-day] [--priority LEVEL] [--notes TEXT] [--url URL] [--flagged] [--add-tags TAGS] [--remove-tags TAGS] [-r/--remind-me DURATION|none] [--location "LAT,LNG"|none] [--radius METERS] [--on-arrive|--on-leave] [--repeat PATTERN|none] [--repeat-until DATE|none|--repeat-count N] [--list NAME] [-f/--force] [--parent ID|none] [-i]
+rem complete ID [ID2 ID3...]
+rem uncomplete ID [ID2 ID3...]
+rem flag ID [ID2 ID3...]
+rem unflag ID [ID2 ID3...]
 rem delete ID [ID2 ID3...] [--force/-f/--yes/-y]
 rem search QUERY [--list NAME] [--incomplete]
 rem stats
@@ -45,7 +51,7 @@ rem upcoming [--days N] [--list NAME]
 rem lists [--count]
 rem list-mgmt create NAME
 rem list-mgmt rename OLD NEW
-rem list-mgmt delete NAME [--force/--yes/-y]
+rem list-mgmt delete NAME [--force/-f/--yes/-y]
 rem export [--list NAME] [--format json|csv] [--output-file PATH] [--incomplete]
 rem import FILE [--list NAME] [--dry-run]
 rem interactive  (alias: rem i)
@@ -98,14 +104,25 @@ rem understands these date patterns (used with --due and --remind-me):
 - Named month: "Feb 15", "February 15, 2026"
 
 
+## All-day due dates, subtasks, tags, location reminders & recurrence ends
+
+- All-day due dates: a calendar date with no time (`--due 2026-03-01`) saves as a true all-day reminder with no auto-alarm. Natural-language days (`tomorrow`, `friday`) default to 9 AM unless `--all-day` is passed. `rem update ID --all-day` converts an existing due date to all-day. JSON and CSV carry `due_all_day`.
+- Subtasks: `rem update CHILD_ID --parent PARENT_ID` nests a reminder one level deep in the same list (`--parent none` to un-nest). Cannot be combined with `--list`. JSON output includes `parent_id` on subtasks.
+- Native tags: `#hashtags` in the title or `--tags` / `--add-tags` / `--remove-tags` write real Reminders.app hashtags via ReminderKit (degrades gracefully if unavailable).
+- Location reminders: `--location "lat,lng"` attaches a public EventKit geofence (fires on arrival by default; `--on-leave` for departure; `--radius` in meters). `--remind-me` and `--location` manage separate alarm buckets.
+- Recurrence end: `--repeat-until DATE` (inclusive; `none` to clear) and `--repeat-count N` stop repeating reminders on a date or after N occurrences.
+- Ambiguous ID prefixes: any prefix matching multiple reminders errors with the candidate list; rem never guesses.
+- Shared lists: `rem lists` marks shared lists. Moving across a shared-list boundary copies + deletes (new ID printed on stderr) and prompts for confirmation unless `--force`/`-f`/`-y` is passed.
+
+
 ## Architecture
 
-rem uses go-eventkit (github.com/BRO3886/go-eventkit v0.5.0+) for ALL reads and writes:
-- Reminder CRUD: create, read, update, delete, complete/uncomplete via EventKit
+rem uses go-eventkit (github.com/BRO3886/go-eventkit v0.17.0+) for ALL reads and writes:
+- Reminder CRUD: create, read, update, delete, complete/uncomplete, all-day dues, and location geofences via public EventKit
 - List CRUD: create, rename, delete via EventKit
-- URL field: native REMURLAttachment via private ReminderKit framework (shows in Reminders.app UI)
+- Private ReminderKit bridge: flagged state, native URL attachments (`REMURLAttachment`), native tags (`REMHashtag`), subtasks (`parentID`), and list sharing state (`IsShared`/`SharedToMe`/`IsOwnedByMe`)
 - Performance: <200ms for all EventKit operations
-- AppleScript fallback only for: flag/unflag operations, default list name query (EventKit doesn't expose isFlagged)
+- AppleScript fallback only for: default list name query (nothing else)
 
 Stack:
 - cmd/rem/commands/ — Cobra CLI commands

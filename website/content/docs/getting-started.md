@@ -17,7 +17,7 @@ sitemap:
 ## Requirements
 
 - **macOS 13+** (Ventura or later)
-- **Go 1.21+** (for building from source)
+- **Go 1.24+** (for building from source)
 - **Xcode Command Line Tools** (provides clang and framework headers for cgo)
 
 On first run, macOS will prompt you to grant Reminders access in System Settings > Privacy & Security > Reminders.
@@ -32,6 +32,14 @@ brew install rem-cli
 ```
 
 Note: the formula is named `rem-cli` to avoid a conflict with an older `rem` package in homebrew-core. The binary installs as `rem`.
+
+### Quick install script
+
+```bash
+curl -fsSL https://rem.sidv.dev/install | bash
+```
+
+Downloads the latest release, extracts, and installs to `~/.local/bin` (override with `INSTALL_DIR=...`). No sudo needed.
 
 ### Via `go install`
 

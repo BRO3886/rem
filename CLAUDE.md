@@ -2,6 +2,7 @@
 
 ## Non-Negotiables
 - **Conventional Commits**: ALL commits MUST follow [Conventional Commits](https://www.conventionalcommits.org/). Format: `type(scope): description`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `build`, `ci`, `perf`. No exceptions.
+- **Docs Stay in Sync**: Any non-test code change must update the relevant docs in the same PR (see `.claude/rules/docs-sync.md`). Enforced by `scripts/check-docs.sh` via `.githooks/pre-push` (`make setup-hooks`), `.github/workflows/docs-check.yml`, and `.claude/settings.json`. For strictly internal changes that need no doc update, include `[skip-docs]` in the commit message or PR body (or apply the `skip-docs-check` label).
 
 ## What is this?
 Go CLI wrapping macOS Reminders. Uses `go-eventkit` (cgo + Objective-C EventKit + private ReminderKit bridge) for fast reads AND writes (<200ms) as a single binary — including reminder CRUD, list CRUD, and flagged operations. AppleScript only for the default list name query. Provides CRUD for reminders/lists, natural language dates, and import/export. For programmatic Go access, use `go-eventkit` directly.

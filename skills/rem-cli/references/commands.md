@@ -6,17 +6,22 @@ Create a new reminder.
 
 ```bash
 rem add "Buy groceries" --list Personal --due tomorrow --priority high
+rem add "Pay rent" --due 2026-03-01                       # date-only → all-day, no auto-alarm
+rem add "Pack" --due friday --all-day                     # natural-language day as all-day
 rem add "Review PR" --due "next friday at 2pm" --url https://github.com/org/repo/pull/123
 rem add "Call dentist" --notes "Ask about cleaning"
 rem add "Meeting" --due "tomorrow at 10am" --remind-me 15m
 rem add "Review PR #work #urgent" --tags "deploy"         # native tags from title + flag
 rem add "Silent checklist item" --due tomorrow --silent   # due date, no notification
+rem add "Standup" --due "tomorrow 9am" --repeat daily --repeat-count 7
 rem add "Buy milk" --location "37.3318,-122.0312" --radius 200   # geofence: fires on arrival
 rem add "Take out trash" --location "37.3318,-122.0312" --on-leave
 rem add -i   # Interactive mode
 ```
 
-**Notifications.** When `--due` is set, rem auto-attaches an alarm at the due time so the system actually fires a notification — matching Apple Reminders.app default behavior. Override the timing with `--remind-me` (e.g. `--remind-me 15m` for 15 minutes before), or suppress the auto-alarm entirely with `--silent` for checklist-style reminders. Do NOT pass `--remind-me 0m` just to enable notifications — that's the default when `--due` is set.
+**All-day due dates.** A calendar date with no time (`--due 2026-03-01`) saves as a true all-day reminder with no auto-alarm. Natural-language days (`tomorrow`, `friday`) default to 9 AM; pass `--all-day` to save them as all-day instead. Passing `--all-day` with an explicit time is an error.
+
+**Notifications.** When `--due` is set with a time of day, rem auto-attaches an alarm at the due time so the system actually fires a notification — matching Apple Reminders.app default behavior. Override the timing with `--remind-me` (e.g. `--remind-me 15m` for 15 minutes before), or suppress the auto-alarm entirely with `--silent` for checklist-style reminders. Do NOT pass `--remind-me 0m` just to enable notifications — that's the default when `--due` is set.
 
 **URLs.** `--url` writes to the real Reminders.app URL field (via the native `REMURLAttachment` path, requires go-eventkit v0.5.0+). URLs set this way show up with Apple's native link card rendering in the Reminders.app UI.
 
@@ -25,7 +30,8 @@ rem add -i   # Interactive mode
 | Flag | Short | Description | Default |
 |------|-------|-------------|---------|
 | `--list` | `-l` | Reminder list name | System default list |
-| `--due` | `-d` | Due date (natural language or ISO) | None |
+| `--due` | `-d` | Due date (natural language or ISO); a date with no time is all-day | None |
+| `--all-day` | — | Make the due date all-day (e.g. `--due friday --all-day`) | false |
 | `--priority` | `-p` | Priority: high, medium, low, none | none |
 | `--notes` | `-n` | Notes/body text | Empty |
 | `--url` | `-u` | URL to attach (shows in Reminders.app URL field) | None |
@@ -110,8 +116,13 @@ rem update abc12345 --url https://github.com/org/repo/pull/42
 rem update abc12345 --url ""      # Clear URL
 rem update abc12345 --add-tags "work,urgent"    # Add tags
 rem update abc12345 --remove-tags "urgent"      # Remove tags
+rem update abc12345 --all-day                   # Convert existing due date to all-day
+rem update abc12345 --parent def67890           # Nest as subtask of def67890
+rem update abc12345 --parent none               # Make top-level again
 rem update abc12345 -i            # Interactive mode
 ```
+
+**Subtasks.** `--parent <id|prefix>` nests the reminder under another top-level reminder in the same list (via the private ReminderKit API); `--parent none` makes it top-level again. Reminders allows one level of nesting, and `--parent` cannot be combined with `--list`.
 
 **Shared lists.** Moving a reminder to or from a shared list has no true move on macOS: rem copies the reminder to the target and deletes the original, so it gets a **new ID** (rem warns on stderr and prints the new ID). rem **prompts for confirmation** before such a move; non-interactive runs error out unless `--force`/`-y`/`--yes` is passed. Agents: get the user's OK in conversation before passing `-y` — the prompt protects data on a list other people see. Re-resolve the ID afterwards. Plain moves keep the ID and never prompt.
 
@@ -125,8 +136,10 @@ rem update abc12345 -i            # Interactive mode
 |------|-------|-------------|---------|
 | `--title` | `-t` | New title | — |
 | `--list` | `-l` | Move reminder to a different list | — |
+| `--parent` | — | Nest as subtask of this reminder (same list), `none` to make top-level | — |
 | `--force` / `--yes` | `-f` / `-y` | Skip the shared-list move confirmation | false |
-| `--due` | `-d` | New due date (use `none` to clear) | — |
+| `--due` | `-d` | New due date (`none` to clear); all-day reminders stay all-day unless given a time | — |
+| `--all-day` | — | Make the due date all-day; alone, converts the current due date | false |
 | `--notes` | `-n` | New notes/body | — |
 | `--priority` | `-p` | New priority: high, medium, low, none | — |
 | `--url` | `-u` | New URL (empty string to clear) | — |

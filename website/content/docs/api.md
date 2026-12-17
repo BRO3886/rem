@@ -189,22 +189,27 @@ The `Reminder` struct returned by read operations:
 
 ```go
 type Reminder struct {
-    ID             string
-    Title          string
-    Notes          string
-    List           string      // list display name
-    ListID         string
-    DueDate        *time.Time
-    RemindMeDate   *time.Time
-    CompletionDate *time.Time
-    CreatedAt      *time.Time
-    ModifiedAt     *time.Time
-    Priority       Priority
-    Completed      bool
-    Flagged        bool        // always false (EventKit limitation)
-    URL            string      // native URL field
-    Recurring      bool
-    HasAlarms      bool
+    ID              string
+    Title           string
+    Notes           string
+    List            string      // list display name
+    ListID          string
+    DueDate         *time.Time
+    DueDateAllDay   bool        // true when due date has no time of day
+    RemindMeDate    *time.Time
+    CompletionDate  *time.Time
+    CreatedAt       *time.Time
+    ModifiedAt      *time.Time
+    Priority        Priority
+    Completed       bool
+    Flagged         bool        // via private ReminderKit bridge
+    URL             string      // native URL field
+    Tags            []string    // native Reminders hashtags (without "#")
+    ParentID        string      // subtask parent ID (empty if top-level)
+    Recurring       bool
+    RecurrenceRules []eventkit.RecurrenceRule
+    HasAlarms       bool
+    Alarms          []Alarm
 }
 ```
 

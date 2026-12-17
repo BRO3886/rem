@@ -4,7 +4,8 @@
 
 - Homepage: https://rem.sidv.dev/
 - GitHub: https://github.com/BRO3886/rem
-- Install: curl -fsSL https://rem.sidv.dev/install | bash
+- Homebrew: brew tap BRO3886/tap && brew install rem-cli
+- Install script: curl -fsSL https://rem.sidv.dev/install | bash
 - Go install: go install github.com/BRO3886/rem/cmd/rem@latest
 - License: MIT
 - Author: Siddharth Verma (https://sidv.dev)
@@ -14,4 +15,5 @@
 - [Getting Started](https://rem.sidv.dev/docs/getting-started/): Install rem, quick start, shell completions, AI agent skills
 - [Commands](https://rem.sidv.dev/docs/commands/): Complete CLI command reference with flags and examples
 - [Architecture](https://rem.sidv.dev/docs/architecture/): How rem uses go-eventkit + EventKit via cgo
+- [Go API](https://rem.sidv.dev/docs/api/): Programmatic macOS Reminders access via go-eventkit
 - [Performance](https://rem.sidv.dev/docs/performance/): Benchmarks, 462x speedup over AppleScript, optimization story

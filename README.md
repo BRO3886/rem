@@ -8,10 +8,12 @@ A blazing fast CLI for macOS Reminders. Sub-200ms reads AND writes via EventKit,
 
 - **Sub-200ms reads AND writes** — EventKit via cgo (go-eventkit), direct memory access, no IPC
 - **Single binary** — EventKit compiled in via cgo, no helper processes
-- **Natural language dates** — `tomorrow`, `next friday at 2pm`, `in 3 hours`, `eod`
+- **Natural language dates & all-day dues** — `tomorrow`, `next friday at 2pm`, `in 3 hours`, `eod`; date-only values (`2026-03-01`) or `--all-day` save as true all-day reminders
 - **20 commands** — full CRUD, search, stats, overdue, upcoming, interactive mode
 - **Multiple output formats** — table, JSON, plain text
 - **Native tags** — `#hashtag` in titles or `--tags` flag, stored as real Reminders.app tags
+- **Subtasks** — nest reminders one level deep via `rem update <id> --parent <parent-id>`
+- **Recurrence & end limits** — daily, weekly, monthly, yearly schedules with `--repeat-until` or `--repeat-count`
 - **Location reminders** — geofence triggers via `--location "lat,lng"`, fire on arrival or departure
 - **Shared list support** — full CRUD on shared lists, sharing state in `rem lists`, and moves across the shared-list boundary via copy (macOS has no true move there)
 - **Import/Export** — JSON and CSV with full property round-trip (including tags and location triggers)
@@ -41,7 +43,7 @@ Downloads the latest release, extracts, and installs to `~/.local/bin` (override
 go install github.com/BRO3886/rem/cmd/rem@latest
 ```
 
-Requires Go 1.21+ and Xcode Command Line Tools (cgo compiles EventKit bindings).
+Requires Go 1.24+ and Xcode Command Line Tools (cgo compiles EventKit bindings).
 
 ### Manual download
 
@@ -112,7 +114,7 @@ rem stats
 
 ```bash
 # Create
-rem add "Title" [--list LIST] [--due DATE] [--priority high|medium|low] [--notes TEXT] [--url URL] [-F/--flagged] [-t/--tags TAGS] [-r/--remind-me DURATION] [--repeat PATTERN] [--repeat-until DATE|--repeat-count N] [--location "LAT,LNG"] [--radius METERS] [--on-arrive|--on-leave]
+rem add "Title" [--list LIST] [--due DATE] [--all-day] [--priority high|medium|low] [--notes TEXT] [--url URL] [-F/--flagged] [-t/--tags TAGS] [-r/--remind-me DURATION] [--silent] [--repeat PATTERN] [--repeat-until DATE|--repeat-count N] [--location "LAT,LNG"] [--radius METERS] [--on-arrive|--on-leave]
 rem add -i                          # Interactive creation
 
 # List
@@ -120,11 +122,11 @@ rem list [--list LIST] [--incomplete] [--completed] [--flagged] [--due-before DA
 rem ls                              # Alias
 
 # Show
-rem show <id>                       # Full or partial ID
+rem show <id>                       # Full or partial ID (ambiguous prefixes error)
 rem get <id> -o json
 
 # Update
-rem update <id> [-t/--title TEXT] [--due DATE] [--priority LEVEL] [--notes TEXT] [--url URL] [--add-tags TAGS] [--remove-tags TAGS] [-r/--remind-me DURATION] [--repeat PATTERN] [--repeat-until DATE|none|--repeat-count N] [--list LIST] [--location "LAT,LNG"|none] [--radius METERS] [--on-arrive|--on-leave]
+rem update <id> [-t/--title TEXT] [--due DATE] [--all-day] [--priority LEVEL] [--notes TEXT] [--url URL] [--flagged] [--add-tags TAGS] [--remove-tags TAGS] [-r/--remind-me DURATION] [--repeat PATTERN] [--repeat-until DATE|none|--repeat-count N] [--list LIST] [-f/--force] [--parent ID|none] [--location "LAT,LNG"|none] [--radius METERS] [--on-arrive|--on-leave]
 
 # Complete / Uncomplete (support multiple IDs)
 rem complete <id> [id2 id3...]
@@ -256,8 +258,10 @@ Date parsing is powered by [`go-eventkit/dateparser`](https://github.com/BRO3886
 | `mar 15` | March 15 at 9:00 AM |
 | `5pm` | Today (or tomorrow) at 5:00 PM |
 | `today 5pm` | Today at 5:00 PM |
-| `2026-02-15` | February 15, 2026 |
+| `2026-02-15` | February 15, 2026 (all-day, no auto-alarm) |
 | `2026-02-15 14:30` | February 15, 2026 at 2:30 PM |
+
+Calendar dates with no time (`2026-02-15`) save as true all-day reminders with no auto-alarm. Natural-language days (`tomorrow`, `friday`) default to 9:00 AM unless `--all-day` is passed.
 
 ## Go API
 
@@ -362,8 +366,8 @@ See [Performance docs](https://rem.sidv.dev/docs/performance/) for the full opti
 ## Known Limitations
 
 - **macOS only** — requires EventKit framework and osascript
-- **No subtasks** — not exposed via EventKit
-- **Tags, flagged, and list-sharing state use private API** — reads/writes go through Apple's private ReminderKit framework since EventKit doesn't expose these properties. If Apple changes the private API in a future macOS version, tags and flagged degrade gracefully (the reminder is still created/updated, a warning is printed — see [#44](https://github.com/BRO3886/rem/issues/44)) and lists simply report as unshared
+- **Subtasks are one level deep and same-list only** — `rem update <id> --parent <parent-id>` nests a reminder as a subtask (`--parent none` to un-nest) via Apple's private ReminderKit framework, matching Reminders.app's single-level limit. `--parent` cannot be combined with `--list`
+- **Tags, flagged, subtasks, and list-sharing state use private API** — reads/writes go through Apple's private ReminderKit framework since EventKit doesn't expose these properties. If Apple changes the private API in a future macOS version, tags and flagged degrade gracefully (the reminder is still created/updated, a warning is printed — see [#44](https://github.com/BRO3886/rem/issues/44)) and lists simply report as unshared
 - **No true move across shared-list boundaries** — macOS refuses it at the account level, so rem moves to/from shared lists by copy + delete; the reminder gets a new ID (warned on stderr). See [#50](https://github.com/BRO3886/rem/issues/50)
 - **Immutable lists** cannot be renamed or deleted (system lists like Siri suggestions)
 

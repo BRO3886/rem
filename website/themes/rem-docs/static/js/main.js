@@ -31,28 +31,6 @@
   }
 })();
 
-// Scroll reveal
-(function () {
-  var elements = document.querySelectorAll('.scroll-reveal');
-  if (!elements.length) return;
-
-  var observer = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-  );
-
-  elements.forEach(function (el, i) {
-    el.style.transitionDelay = (i % 3) * 0.08 + 's';
-    observer.observe(el);
-  });
-})();
 
 // Copy buttons
 (function () {
@@ -73,22 +51,36 @@
 
 // Install tabs
 (function () {
-  var tabs = document.querySelectorAll('.install-tab');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.install-tab'));
   var panels = document.querySelectorAll('.install-panel');
   if (!tabs.length) return;
 
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var target = this.getAttribute('data-tab');
-      tabs.forEach(function (t) {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      panels.forEach(function (p) { p.classList.remove('active'); });
-      this.classList.add('active');
-      this.setAttribute('aria-selected', 'true');
-      var panel = document.querySelector('[data-panel="' + target + '"]');
-      if (panel) panel.classList.add('active');
+  function activate(tab, focus) {
+    var target = tab.getAttribute('data-tab');
+    tabs.forEach(function (t) {
+      var selected = t === tab;
+      t.classList.toggle('active', selected);
+      t.setAttribute('aria-selected', selected ? 'true' : 'false');
+      t.tabIndex = selected ? 0 : -1;
+    });
+    panels.forEach(function (p) { p.classList.remove('active'); });
+    var panel = document.querySelector('[data-panel="' + target + '"]');
+    if (panel) panel.classList.add('active');
+    if (focus) tab.focus();
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () { activate(tab, false); });
+    tab.addEventListener('keydown', function (event) {
+      var next = null;
+      if (event.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
+      if (event.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
+      if (event.key === 'Home') next = tabs[0];
+      if (event.key === 'End') next = tabs[tabs.length - 1];
+      if (next) {
+        event.preventDefault();
+        activate(next, true);
+      }
     });
   });
 })();
@@ -123,6 +115,13 @@
         'Total: 224  Completed: 189  Incomplete: 35\nOverdue: 2  Flagged: 5  Completion: 84%',
     },
   ];
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
+    cmdEl.textContent = demos[0].cmd;
+    outputEl.textContent = demos[0].output;
+    return;
+  }
 
   var demoIdx = 0;
   var charIdx = 0;

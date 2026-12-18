@@ -5,51 +5,40 @@
 </div>
 <section class="hero">
   <div class="hero-inner">
-    <h1 class="hero-title fade-in">
-      Apple Reminders,<br>
-      <span class="hero-accent">from the terminal.</span>
-    </h1>
-    <div class="hero-chips fade-in delay-1">
-      <div class="hero-chip">
-        <svg class="hero-chip-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        <span class="hero-chip-stat">462×</span>
-        <span class="hero-chip-label">faster than AppleScript</span>
-      </div>
-      <span class="hero-chip-divider" aria-hidden="true"></span>
-      <div class="hero-chip">
-        <svg class="hero-chip-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M12 11V7"/><circle cx="12" cy="5" r="2"/></svg>
-        <span class="hero-chip-stat">Claude&nbsp;·&nbsp;Codex&nbsp;·&nbsp;OpenClaw</span>
-        <span class="hero-chip-label">agent skills built in</span>
-      </div>
-      <span class="hero-chip-divider" aria-hidden="true"></span>
-      <div class="hero-chip">
-        <svg class="hero-chip-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span class="hero-chip-stat">1.5k+</span>
-        <span class="hero-chip-label">downloads</span>
+    <div class="hero-copy">
+      <h1 class="hero-title">
+        Apple Reminders,<br>
+        <span class="hero-accent">in your terminal.</span>
+      </h1>
+      <p class="hero-subtitle">Read and write Reminders.app through EventKit in under 200ms. Natural-language dates, JSON output, and built-in skills for Claude Code, Codex, and OpenClaw.</p>
+      <p class="hero-meta">
+        <span><strong>462×</strong> faster than AppleScript</span>
+        <span class="hero-meta-sep" aria-hidden="true"></span>
+        <span><strong>1.5k+</strong> downloads</span>
+      </p>
+      <div class="hero-actions">
+        <a href="{{ "docs/getting-started/" | relURL }}" class="btn btn-primary">Get Started</a>
+        <a href="{{ .Site.Params.github }}" class="btn btn-secondary" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View on GitHub
+        </a>
       </div>
     </div>
-    <div class="hero-actions fade-in delay-2">
-      <a href="{{ "docs/getting-started/" | relURL }}" class="btn btn-primary">Get Started</a>
-      <a href="{{ .Site.Params.github }}" class="btn btn-secondary" target="_blank" rel="noopener">
-        <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        View on GitHub
-      </a>
-    </div>
-    <div class="hero-terminal fade-in delay-3">
+    <div class="hero-terminal">
       <div class="terminal">
         <div class="terminal-header">
-          <div class="terminal-dots">
+          <div class="terminal-dots" aria-hidden="true">
             <span class="dot dot-red"></span>
             <span class="dot dot-yellow"></span>
             <span class="dot dot-green"></span>
           </div>
-          <span class="terminal-title">Terminal</span>
+          <span class="terminal-title">rem</span>
         </div>
         <div class="terminal-body">
           <div class="terminal-line">
             <span class="terminal-prompt">$</span>
             <span class="terminal-cmd" id="typed-cmd"></span>
-            <span class="terminal-cursor">|</span>
+            <span class="terminal-cursor" aria-hidden="true">|</span>
           </div>
           <div class="terminal-output" id="terminal-output"></div>
         </div>
@@ -60,75 +49,65 @@
 
 <section class="features">
   <div class="features-inner">
-    <h2 class="section-title scroll-reveal">462× faster than AppleScript</h2>
-    <p class="section-subtitle scroll-reveal">Direct EventKit access. No IPC. No Apple Events. Works with your AI agent.</p>
+    <div class="section-head">
+      <h2 class="section-title">Built on EventKit, not AppleScript.</h2>
+      <p class="section-subtitle">Direct in-process access, stable IDs, and JSON output for scripts and agents.</p>
+    </div>
     <div class="feature-grid">
-      <div class="feature-card scroll-reveal">
-        <div class="feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        </div>
-        <h3>Sub-200ms Everything</h3>
-        <p>All reads and writes go through <a href="https://github.com/BRO3886/go-eventkit" target="_blank" rel="noopener">go-eventkit</a> — direct in-process EventKit access via cgo. No IPC, no Apple Events. Reading 224 reminders takes 130ms. That's <strong>462× faster than JXA/AppleScript</strong>.</p>
-      </div>
-      <div class="feature-card scroll-reveal feature-card-highlight">
-        <div class="feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M12 11V7"/><circle cx="12" cy="5" r="2"/><line x1="8" y1="16" x2="8" y2="16" stroke-width="3" stroke-linecap="round"/><line x1="16" y1="16" x2="16" y2="16" stroke-width="3" stroke-linecap="round"/></svg>
-        </div>
-        <h3>AI Agent Skill, Built In</h3>
-        <p>Run <code>rem skills install</code> to teach your AI coding agent how to use rem. Supports <strong>Claude Code</strong>, <strong>Codex CLI</strong>, and <strong>OpenClaw</strong>. Your agent can then create, search, and complete reminders — no extra config needed.</p>
-      </div>
-      <div class="feature-card scroll-reveal">
-        <div class="feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        </div>
-        <h3>Natural Language Dates</h3>
-        <p>"tomorrow at 3pm", "next friday", "in 2 hours", "eod" — powered by go-eventkit's dateparser with 30+ patterns. Works in both CLI and agent context.</p>
-      </div>
-      <div class="feature-card scroll-reveal">
-        <div class="feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
-        </div>
+      <article class="feature-item">
+        <span class="feature-index">01 / speed</span>
+        <h3>Sub-200ms reads and writes</h3>
+        <p>All access goes through <a href="https://github.com/BRO3886/go-eventkit" target="_blank" rel="noopener">go-eventkit</a>, a direct cgo bridge to EventKit. Reading 224 reminders takes 130ms. AppleScript takes over 60 seconds for the same list.</p>
+      </article>
+      <article class="feature-item">
+        <span class="feature-index">02 / agents</span>
+        <h3>Agent skill, built in</h3>
+        <p>Run <code>rem skills install</code> to write instructions for <strong>Claude Code</strong>, <strong>Codex CLI</strong>, or <strong>OpenClaw</strong>. Commands return stable IDs and support JSON output.</p>
+      </article>
+      <article class="feature-item">
+        <span class="feature-index">03 / dates</span>
+        <h3>Natural-language dates</h3>
+        <p>Pass dates like "tomorrow at 3pm", "next friday", "in 2 hours", or "eod". go-eventkit's dateparser handles 30+ patterns in the CLI and in agent sessions.</p>
+      </article>
+      <article class="feature-item">
+        <span class="feature-index">04 / go api</span>
         <h3>Public Go API</h3>
-        <p>Powered by <a href="https://github.com/BRO3886/go-eventkit">go-eventkit</a> — use EventKit directly in your own Go programs. Full CRUD, filtering, and list management without touching rem.</p>
-      </div>
-      <div class="feature-card scroll-reveal">
-        <div class="feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        </div>
-        <h3>Import & Export</h3>
-        <p>JSON and CSV import/export with full property round-trip. Back up, migrate, or bulk-create reminders from a spreadsheet.</p>
-      </div>
-      <div class="feature-card scroll-reveal">
-        <div class="feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        </div>
-        <h3>Single Binary</h3>
-        <p>EventKit compiled directly into the Go binary via cgo. No helpers, no runtime dependencies. <code>go install</code> and you're done.</p>
-      </div>
+        <p>Use <a href="https://github.com/BRO3886/go-eventkit">go-eventkit</a> directly in Go programs for EventKit reads, writes, filters, and list management without calling rem.</p>
+      </article>
+      <article class="feature-item">
+        <span class="feature-index">05 / data</span>
+        <h3>Import and export</h3>
+        <p>Round-trip reminders and lists through JSON or CSV. Back up a list, migrate between accounts, or bulk-create reminders from a spreadsheet.</p>
+      </article>
+      <article class="feature-item">
+        <span class="feature-index">06 / binary</span>
+        <h3>Single binary</h3>
+        <p>EventKit is compiled into the Go binary through cgo. There are no helpers or runtime dependencies. <code>go install</code> is enough.</p>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="agent-section">
   <div class="agent-inner">
-    <div class="agent-text scroll-reveal">
-      <div class="agent-eyebrow">Agent-ready</div>
-      <h2 class="agent-title">Built for agents,<br>not just humans.</h2>
-      <p class="agent-body">Most CLI tools weren't designed to be called by an AI. rem was. Every command outputs structured JSON. Reminder IDs are stable across calls. Natural language dates work exactly like they would if you typed them yourself.</p>
+    <div class="agent-text">
+      <div class="agent-eyebrow">Structured output</div>
+      <h2 class="agent-title">Structured output,<br>stable IDs.</h2>
+      <p class="agent-body">Every command supports <code>-o json</code>. Reminder IDs stay stable between calls, so an agent can create a reminder and find it again. Run <code>rem skills install</code> to give Claude Code, Codex CLI, or OpenClaw the command reference.</p>
       <div class="agent-platforms">
         <span class="agent-badge">Claude Code</span>
         <span class="agent-badge">Codex CLI</span>
         <span class="agent-badge">OpenClaw</span>
       </div>
     </div>
-    <div class="agent-chat scroll-reveal">
+    <div class="agent-chat">
       <div class="ac-window-bar">
         <div class="ac-dots">
           <span class="ac-dot ac-dot-red"></span>
           <span class="ac-dot ac-dot-yellow"></span>
           <span class="ac-dot ac-dot-green"></span>
         </div>
-        <span class="ac-window-title">claude code — ~/projects</span>
+        <span class="ac-window-title">claude code · ~/projects</span>
       </div>
       <div class="ac-body">
 
@@ -138,7 +117,7 @@
         </div>
         <div class="ac-turn ac-turn-agent">
           <span class="ac-bullet"></span>
-          <span class="ac-agent-text">On it — creating the standup and completing the deploy reminder.</span>
+          <span class="ac-agent-text">On it. Creating the standup and completing the deploy reminder.</span>
         </div>
         <div class="ac-turn ac-turn-tool">
           <span class="ac-bullet ac-bullet-dim"></span>
@@ -185,7 +164,7 @@
         </div>
         <div class="ac-turn ac-turn-agent">
           <span class="ac-bullet"></span>
-          <span class="ac-agent-text">5 reminders due. 2 high priority — PR review by Wed, tax docs by Fri.</span>
+          <span class="ac-agent-text">5 reminders due. 2 high priority: PR review by Wed, tax docs by Fri.</span>
         </div>
 
         <div class="ac-input-row">
@@ -200,34 +179,34 @@
 
 <section class="install-section">
   <div class="install-inner">
-    <h2 class="section-title scroll-reveal">Install in seconds</h2>
-    <div class="install-card scroll-reveal">
+    <h2 class="section-title">Install in seconds</h2>
+    <div class="install-card">
       <div class="install-tabs" role="tablist">
-        <button class="install-tab active" role="tab" aria-selected="true" data-tab="brew">
+        <button type="button" class="install-tab active" role="tab" aria-selected="true" aria-controls="panel-brew" id="tab-brew" data-tab="brew">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 8l4 4-4 4"/><path d="M3 12h18"/></svg>
           Homebrew
         </button>
-        <button class="install-tab" role="tab" aria-selected="false" data-tab="script">
+        <button type="button" class="install-tab" role="tab" aria-selected="false" aria-controls="panel-script" id="tab-script" tabindex="-1" data-tab="script">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
           Script
         </button>
-        <button class="install-tab" role="tab" aria-selected="false" data-tab="go">
+        <button type="button" class="install-tab" role="tab" aria-selected="false" aria-controls="panel-go" id="tab-go" tabindex="-1" data-tab="go">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
           Go Install
         </button>
-        <button class="install-tab" role="tab" aria-selected="false" data-tab="manual">
+        <button type="button" class="install-tab" role="tab" aria-selected="false" aria-controls="panel-manual" id="tab-manual" tabindex="-1" data-tab="manual">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download
         </button>
       </div>
 
-      <div class="install-panel active" data-panel="brew">
+      <div class="install-panel active" role="tabpanel" id="panel-brew" aria-labelledby="tab-brew" data-panel="brew">
         <div class="install-step">
           <span class="install-label">recommended</span>
           <div class="code-block code-block-multi">
             <code>brew tap BRO3886/tap
 brew install rem-cli</code>
-            <button class="copy-btn" data-copy="brew tap BRO3886/tap && brew install rem-cli" aria-label="Copy">
+            <button type="button" class="copy-btn" data-copy="brew tap BRO3886/tap && brew install rem-cli" aria-label="Copy Homebrew install command">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
             </button>
           </div>
@@ -235,11 +214,11 @@ brew install rem-cli</code>
         </div>
       </div>
 
-      <div class="install-panel" data-panel="script">
+      <div class="install-panel" role="tabpanel" id="panel-script" aria-labelledby="tab-script" data-panel="script">
         <div class="install-step">
           <div class="code-block">
             <code>curl -fsSL https://rem.sidv.dev/install | bash</code>
-            <button class="copy-btn" data-copy="curl -fsSL https://rem.sidv.dev/install | bash" aria-label="Copy">
+            <button type="button" class="copy-btn" data-copy="curl -fsSL https://rem.sidv.dev/install | bash" aria-label="Copy install script command">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
             </button>
           </div>
@@ -247,12 +226,12 @@ brew install rem-cli</code>
         </div>
       </div>
 
-      <div class="install-panel" data-panel="go">
+      <div class="install-panel" role="tabpanel" id="panel-go" aria-labelledby="tab-go" data-panel="go">
         <div class="install-step">
           <span class="install-label">requires go &amp; xcode command line tools</span>
           <div class="code-block">
             <code>go install github.com/BRO3886/rem/cmd/rem@latest</code>
-            <button class="copy-btn" data-copy="go install github.com/BRO3886/rem/cmd/rem@latest" aria-label="Copy">
+            <button type="button" class="copy-btn" data-copy="go install github.com/BRO3886/rem/cmd/rem@latest" aria-label="Copy go install command">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
             </button>
           </div>
@@ -260,14 +239,14 @@ brew install rem-cli</code>
         </div>
       </div>
 
-      <div class="install-panel" data-panel="manual">
+      <div class="install-panel" role="tabpanel" id="panel-manual" aria-labelledby="tab-manual" data-panel="manual">
         <div class="install-step">
           <span class="install-label">from github releases</span>
           <div class="code-block code-block-multi">
             <code>curl -LO https://github.com/BRO3886/rem/releases/latest/download/rem-darwin-arm64.tar.gz
 tar xzf rem-darwin-arm64.tar.gz
 mkdir -p ~/.local/bin &amp;&amp; mv rem ~/.local/bin/rem</code>
-            <button class="copy-btn" data-copy="curl -LO https://github.com/BRO3886/rem/releases/latest/download/rem-darwin-arm64.tar.gz && tar xzf rem-darwin-arm64.tar.gz && mkdir -p ~/.local/bin && mv rem ~/.local/bin/rem" aria-label="Copy">
+            <button type="button" class="copy-btn" data-copy="curl -LO https://github.com/BRO3886/rem/releases/latest/download/rem-darwin-arm64.tar.gz && tar xzf rem-darwin-arm64.tar.gz && mkdir -p ~/.local/bin && mv rem ~/.local/bin/rem" aria-label="Copy manual download commands">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
             </button>
           </div>
@@ -280,17 +259,17 @@ mkdir -p ~/.local/bin &amp;&amp; mv rem ~/.local/bin/rem</code>
 
 <section class="faq-section">
   <div class="faq-inner">
-    <h2 class="section-title scroll-reveal">Common questions</h2>
+    <h2 class="section-title">Common questions</h2>
     <div class="faq-list">
 
-      <details class="faq-item scroll-reveal" open>
+      <details class="faq-item" open>
         <summary class="faq-question">What is rem?</summary>
         <div class="faq-answer">
-          <p><strong>rem</strong> is an open-source command-line interface for macOS Reminders. It lets you create, list, update, complete, delete, search, and export reminders directly from your terminal — with sub-200ms response times for all read and write operations.</p>
+          <p><strong>rem</strong> is an open-source command-line interface for macOS Reminders. It lets you create, list, update, complete, delete, search, and export reminders directly from your terminal in under 200ms.</p>
         </div>
       </details>
 
-      <details class="faq-item scroll-reveal">
+      <details class="faq-item">
         <summary class="faq-question">How do I install rem?</summary>
         <div class="faq-answer">
           <p>The fastest way is via Homebrew:</p>
@@ -299,35 +278,35 @@ mkdir -p ~/.local/bin &amp;&amp; mv rem ~/.local/bin/rem</code>
         </div>
       </details>
 
-      <details class="faq-item scroll-reveal">
+      <details class="faq-item">
         <summary class="faq-question">Why is rem faster than AppleScript?</summary>
         <div class="faq-answer">
-          <p>rem uses <a href="https://github.com/BRO3886/go-eventkit">go-eventkit</a>, which bridges directly to Apple's EventKit framework via cgo and Objective-C — the same API that Reminders.app uses internally. This means direct in-process memory access to the reminder store, with no IPC overhead. AppleScript sends one Apple Event per property per reminder across a process boundary, which adds up to 60+ seconds for a large list. rem does the same operation in 130ms — a 462× speedup.</p>
+          <p>rem uses <a href="https://github.com/BRO3886/go-eventkit">go-eventkit</a>, which bridges directly to Apple's EventKit framework via cgo and Objective-C, the same API that Reminders.app uses internally. This means direct in-process memory access to the reminder store, with no IPC overhead. AppleScript sends one Apple Event per property per reminder across a process boundary, which adds up to 60+ seconds for a large list. rem does the same operation in 130ms, a 462× speedup.</p>
         </div>
       </details>
 
-      <details class="faq-item scroll-reveal">
+      <details class="faq-item">
         <summary class="faq-question">Does rem work with iCloud Reminders?</summary>
         <div class="faq-answer">
-          <p>Yes. rem accesses whatever is synced to your local macOS Reminders store — including iCloud lists, local lists, and any other accounts you have configured in Reminders.app. All 20 commands work across all lists regardless of their sync source.</p>
+          <p>Yes. rem accesses whatever is synced to your local macOS Reminders store, including iCloud lists, local lists, and any other accounts you have configured in Reminders.app. All 20 commands work across all lists regardless of their sync source.</p>
         </div>
       </details>
 
-      <details class="faq-item scroll-reveal">
+      <details class="faq-item">
         <summary class="faq-question">What macOS versions are supported?</summary>
         <div class="faq-answer">
           <p>rem requires macOS 13 (Ventura) or later. On macOS 14 (Sonoma) and later, it requests full Reminders access via the modern TCC API. On first run, macOS will prompt you to grant permission in System Settings → Privacy & Security → Reminders.</p>
         </div>
       </details>
 
-      <details class="faq-item scroll-reveal">
+      <details class="faq-item">
         <summary class="faq-question">Can I use rem in scripts and automation?</summary>
         <div class="faq-answer">
           <p>Yes. Every command supports <code>-o json</code> for machine-readable output, making rem easy to pipe into other tools like <code>jq</code>. The <code>rem export</code> command produces full JSON or CSV dumps. For Go programs, use <a href="https://github.com/BRO3886/go-eventkit">go-eventkit</a> directly for programmatic EventKit access.</p>
         </div>
       </details>
 
-      <details class="faq-item scroll-reveal">
+      <details class="faq-item">
         <summary class="faq-question">How do I add rem to an AI coding agent?</summary>
         <div class="faq-answer">
           <p>Run <code>rem skills install</code> to copy the embedded agent skill to your agent's skill directory. Supports Claude Code (<code>~/.claude/skills/</code>), Codex CLI (<code>~/.agents/skills/</code>), and OpenClaw (<code>~/.openclaw/skills/</code>). The skill teaches the agent all 20 commands, date formats, and output options.</p>

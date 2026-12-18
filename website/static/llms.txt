@@ -17,3 +17,13 @@
 - [Architecture](https://rem.sidv.dev/docs/architecture/): How rem uses go-eventkit + EventKit via cgo
 - [Go API](https://rem.sidv.dev/docs/api/): Programmatic macOS Reminders access via go-eventkit
 - [Performance](https://rem.sidv.dev/docs/performance/): Benchmarks, 462x speedup over AppleScript, optimization story
+- [Full documentation dump](https://rem.sidv.dev/llms-full.txt): Complete command reference, installation, architecture, and benchmarks
+
+## Common questions
+
+- What is rem? rem is an open-source command-line interface for macOS Reminders, written in Go. It reads and writes reminders in under 200ms through EventKit via cgo.
+- Does rem work with iCloud Reminders? Yes. It accesses everything synced to the local macOS Reminders store, including iCloud lists, local lists, and other configured accounts.
+- What macOS versions are supported? macOS 13 or later. On macOS 14 and later, rem uses the modern TCC API for full Reminders access.
+- Can rem output JSON for scripts? Yes. Every command supports `-o json`, and `rem export` writes JSON or CSV.
+- How do I add rem to an AI coding agent? Run `rem skills install`. It supports Claude Code, Codex CLI, and OpenClaw.
+- How does rem compare with AppleScript? rem calls EventKit in process through go-eventkit, avoiding Apple Event IPC. A large list that takes 60+ seconds in AppleScript completes in about 130ms.

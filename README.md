@@ -1,8 +1,8 @@
-# rem
+# rem — CLI for Apple Reminders
 
-A blazing fast CLI for macOS Reminders. Sub-200ms reads AND writes via EventKit, natural language dates, and import/export — all in a single binary.
+`rem` is a fast CLI for macOS Reminders. Sub-200ms reads and writes via EventKit, natural language dates, import/export, and AI agent skills — all in a single binary.
 
-**[Documentation](https://rem.sidv.dev)** | **[Architecture](https://rem.sidv.dev/docs/architecture/)** | **[go-eventkit](https://github.com/BRO3886/go-eventkit)**
+**[Documentation](https://rem.sidv.dev)** | **[Architecture](https://rem.sidv.dev/docs/architecture/)** | **[LLM docs](https://rem.sidv.dev/llms.txt)** | **[go-eventkit](https://github.com/BRO3886/go-eventkit)**
 
 ## Features
 
@@ -370,6 +370,22 @@ See [Performance docs](https://rem.sidv.dev/docs/performance/) for the full opti
 - **Tags, flagged, subtasks, and list-sharing state use private API** — reads/writes go through Apple's private ReminderKit framework since EventKit doesn't expose these properties. If Apple changes the private API in a future macOS version, tags and flagged degrade gracefully (the reminder is still created/updated, a warning is printed — see [#44](https://github.com/BRO3886/rem/issues/44)) and lists simply report as unshared
 - **No true move across shared-list boundaries** — macOS refuses it at the account level, so rem moves to/from shared lists by copy + delete; the reminder gets a new ID (warned on stderr). See [#50](https://github.com/BRO3886/rem/issues/50)
 - **Immutable lists** cannot be renamed or deleted (system lists like Siri suggestions)
+
+## FAQ
+
+**What is rem?** rem is an open-source command-line interface for macOS Reminders, written in Go. It reads and writes reminders in under 200ms through Apple's EventKit framework.
+
+**How do I install rem?** Run `brew tap BRO3886/tap && brew install rem-cli`, or `curl -fsSL https://rem.sidv.dev/install | bash`, or `go install github.com/BRO3886/rem/cmd/rem@latest`.
+
+**Does rem work with iCloud Reminders?** Yes. rem accesses everything synced to your local macOS Reminders store, including iCloud lists, local lists, and other accounts configured in Reminders.app.
+
+**Why is rem faster than AppleScript?** rem calls EventKit in process through go-eventkit. AppleScript sends one Apple Event per property per reminder across a process boundary; a large list that takes 60+ seconds in AppleScript completes in about 130ms in rem.
+
+**Can I use rem in scripts and with AI agents?** Yes. Every command supports `-o json` for scripting, and `rem skills install` adds the embedded skill for Claude Code, Codex CLI, and OpenClaw.
+
+**What macOS versions are supported?** macOS 13 or later. Prebuilt binaries from v0.9.0 to v0.12.0 need newer macOS releases; later releases target macOS 13.
+
+For the full documentation as plain text, see [rem.sidv.dev/llms.txt](https://rem.sidv.dev/llms.txt) or [llms-full.txt](https://rem.sidv.dev/llms-full.txt).
 
 ## License
 

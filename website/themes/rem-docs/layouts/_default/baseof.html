@@ -10,6 +10,7 @@
   <meta name="author" content="{{ .Site.Params.author }}">
   {{- $kw := .Params.keywords | default .Site.Params.keywords }}
   <meta name="keywords" content="{{ delimit $kw ", " }}">
+  {{ if eq .Kind "404" }}<meta name="robots" content="noindex">{{ end }}
 
   <!-- Open Graph -->
   <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}">
@@ -17,15 +18,19 @@
   <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:site_name" content="rem">
-  {{ with .Site.Params.ogImage }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+  {{ with .Site.Params.ogImage }}<meta property="og:image" content="{{ . | absURL }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="rem — CLI for Apple Reminders">{{ end }}
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}">
   <meta name="twitter:description" content="{{ $desc }}">
+  {{ with .Site.Params.ogImage }}<meta name="twitter:image" content="{{ . | absURL }}">{{ end }}
 
   <!-- Canonical -->
-  <link rel="canonical" href="{{ .Permalink }}">
+  {{ if ne .Kind "404" }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
 
   <!-- Structured Data: Website + SoftwareApplication (homepage) -->
   {{ if .IsHome }}
@@ -37,13 +42,11 @@
       "name": "rem",
       "url": "{{ .Site.BaseURL }}",
       "description": "{{ $desc }}",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "{{ .Site.BaseURL }}docs/commands/"
-        },
-        "query-input": "required name=search_term_string"
+      "inLanguage": "en-US",
+      "publisher": {
+        "@type": "Organization",
+        "name": "rem",
+        "url": "{{ .Site.BaseURL }}"
       }
     },
     {
@@ -53,23 +56,35 @@
       "alternateName": "rem CLI",
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Command Line Tool",
-      "operatingSystem": "macOS",
+      "operatingSystem": "macOS 13+",
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "USD"
       },
       "url": "{{ .Site.BaseURL }}",
+      "image": "{{ .Site.Params.ogImage | absURL }}",
       "downloadUrl": "https://github.com/BRO3886/rem/releases/latest",
       "codeRepository": "https://github.com/BRO3886/rem",
+      "sameAs": [
+        "https://github.com/BRO3886/rem"
+      ],
       "programmingLanguage": "Go",
+      "softwareVersion": "{{ .Site.Params.version }}",
+      "isAccessibleForFree": true,
       "description": "rem is a macOS Reminders CLI built with Go and EventKit. Sub-200ms reads and writes, natural language dates, interactive mode, JSON/CSV export, and AI agent skills. Install with: curl -fsSL https://rem.sidv.dev/install | bash. Downloaded 1.5k+ times.",
       "author": {
         "@type": "Person",
         "name": "{{ .Site.Params.author }}",
-        "url": "https://sidv.dev"
+        "url": "{{ .Site.Params.authorUrl }}"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rem",
+        "url": "{{ .Site.BaseURL }}"
       },
       "license": "https://opensource.org/licenses/MIT",
+      "keywords": {{ $kw | jsonify }},
       "featureList": [
         "Sub-200ms reads and writes via EventKit",
         "Natural language date parsing",
@@ -126,7 +141,7 @@
         "name": "What macOS versions are supported?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "rem requires macOS 10.12 (Sierra) or later. On macOS 14 (Sonoma) and later, it requests full Reminders access via the modern TCC API."
+          "text": "rem requires macOS 13 (Ventura) or later. On macOS 14 (Sonoma) and later, it requests full Reminders access via the modern TCC API."
         }
       },
       {
@@ -158,10 +173,19 @@
       "headline": "{{ .Title }}",
       "description": "{{ $desc }}",
       "url": "{{ .Permalink }}",
+      "image": "{{ .Site.Params.ogImage | absURL }}",
+      "inLanguage": "en-US",
+      {{ if not .Date.IsZero }}"datePublished": "{{ .Date.Format "2006-01-02" }}",{{ end }}
+      {{ if not .Lastmod.IsZero }}"dateModified": "{{ .Lastmod.Format "2006-01-02" }}",{{ end }}
+      {{ with .Params.keywords }}"keywords": {{ . | jsonify }},{{ end }}
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "{{ .Permalink }}"
+      },
       "author": {
         "@type": "Person",
         "name": "{{ .Site.Params.author }}",
-        "url": "https://sidv.dev"
+        "url": "{{ .Site.Params.authorUrl }}"
       },
       "publisher": {
         "@type": "Organization",
@@ -204,6 +228,8 @@
 
   <!-- LLM crawler discovery -->
   <link rel="alternate" type="text/plain" href="{{ "llms.txt" | absURL }}" title="LLM-friendly documentation index">
+  <link rel="alternate" type="text/plain" href="{{ "llms-full.txt" | absURL }}" title="Full LLM-friendly documentation">
+  {{ with .OutputFormats.Get "MD" }}<link rel="alternate" type="text/markdown" href="{{ .Permalink }}" title="Markdown version">{{ end }}
 
   <!-- Favicon -->
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">

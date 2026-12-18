@@ -10,13 +10,4 @@
     <priority>{{ with .Sitemap.Priority }}{{ . }}{{ else }}0.5{{ end }}</priority>
   </url>
   {{- end }}
-  {{- range where .Site.Pages "Section" "docs" }}
-  {{- if .OutputFormats.Get "MD" }}
-  <url>
-    <loc>{{ (.OutputFormats.Get "MD").Permalink }}</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  {{- end }}
-  {{- end }}
 </urlset>

@@ -2,10 +2,16 @@ baseURL: "https://rem.sidv.dev/"
 languageCode: "en-us"
 title: "rem — CLI for Apple Reminders"
 theme: "rem-docs"
+enableGitInfo: true
+disableKinds:
+  - taxonomy
+  - term
 
 params:
   description: "rem is a fast command-line interface for Apple Reminders. Built with Go and EventKit via cgo, it reads and writes reminders in under 200ms — faster than any AppleScript or JXA approach. Supports natural language dates, JSON/CSV export, interactive mode, and AI agent skills."
-  author: "Siddharth Verma"
+  author: "Siddhartha Varma"
+  authorUrl: "https://sidv.dev"
+  version: "0.13.1"
   github: "https://github.com/BRO3886/rem"
   ogImage: "/images/og-image.png"
   keywords:

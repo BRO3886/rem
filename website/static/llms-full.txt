@@ -8,7 +8,7 @@ rem is an open-source command-line interface for macOS Reminders, written in Go.
 - Install script: curl -fsSL https://rem.sidv.dev/install | bash
 - Go module: github.com/BRO3886/rem
 - License: MIT
-- Author: Siddharth Verma (https://sidv.dev)
+- Author: Siddhartha Varma (https://sidv.dev)
 - macOS only (requires macOS 13+, EventKit framework)
 
 

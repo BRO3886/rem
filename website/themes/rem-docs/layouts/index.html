@@ -1,7 +1,7 @@
 {{ define "main" }}
 <!-- GEO: machine-readable entity definition, visually hidden -->
 <div class="visually-hidden" aria-hidden="true">
-  rem is an open-source command-line interface (CLI) for macOS Reminders. It is written in Go and uses EventKit via cgo through the go-eventkit library to read and write reminders in under 200ms. rem supports natural language date parsing, JSON and CSV export, interactive terminal mode, shell completions, and AI agent skill installation for Claude Code, Codex CLI, and OpenClaw. It is available at github.com/BRO3886/rem and can be installed with: curl -fsSL https://rem.sidv.dev/install | bash. It has 1.5k+ downloads.
+  rem is an open-source command-line interface (CLI) for macOS Reminders. It is written in Go and uses EventKit via cgo through the go-eventkit library to read and write reminders in under 200ms. rem supports native Reminders.app tags, subtasks, flagged reminders, the URL field, and shared lists through Apple's private ReminderKit framework, plus location alarms, recurrence, natural language date parsing, JSON and CSV export, interactive terminal mode, shell completions, and AI agent skill installation for Claude Code, Codex CLI, and OpenClaw. It is available at github.com/BRO3886/rem and can be installed with: curl -fsSL https://rem.sidv.dev/install | bash. It has 1.5k+ downloads.
 </div>
 <section class="hero">
   <div class="hero-inner">
@@ -10,7 +10,7 @@
         Apple Reminders,<br>
         <span class="hero-accent">in your terminal.</span>
       </h1>
-      <p class="hero-subtitle">Read and write Reminders.app through EventKit in under 200ms. Natural-language dates, JSON output, and built-in skills for Claude Code, Codex, and OpenClaw.</p>
+      <p class="hero-subtitle">Read and write Reminders.app in under 200ms, including tags, subtasks, and flags. Natural-language dates, JSON output, and built-in skills for Claude Code, Codex, and OpenClaw.</p>
       <p class="hero-meta">
         <span><strong>462×</strong> faster than AppleScript</span>
         <span class="hero-meta-sep" aria-hidden="true"></span>
@@ -84,6 +84,40 @@
         <h3>Single binary</h3>
         <p>EventKit is compiled into the Go binary through cgo. There are no helpers or runtime dependencies. <code>go install</code> is enough.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="support">
+  <div class="features-inner">
+    <div class="section-head">
+      <h2 class="section-title">What rem supports</h2>
+      <p class="section-subtitle">Public EventKit for core operations. Apple's private ReminderKit framework for tags, subtasks, flags, the URL field, and shared lists.</p>
+    </div>
+    <div class="support-table-wrap">
+      <table class="support-table">
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">Supported</th><th scope="col">Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Create, update, complete, delete reminders</td><td class="support-yes">Yes</td><td>EventKit</td></tr>
+          <tr><td>Create, rename, delete lists</td><td class="support-yes">Yes</td><td>EventKit</td></tr>
+          <tr><td>Tags (#hashtags stored as real Reminders.app tags)</td><td class="support-yes">Yes</td><td>ReminderKit</td></tr>
+          <tr><td>Subtasks (one level deep, same list)</td><td class="support-yes">Yes</td><td>ReminderKit</td></tr>
+          <tr><td>Flagged</td><td class="support-yes">Yes</td><td>ReminderKit</td></tr>
+          <tr><td>URL field shown in Reminders.app</td><td class="support-yes">Yes</td><td>ReminderKit</td></tr>
+          <tr><td>Shared lists</td><td class="support-yes">Yes</td><td>ReminderKit; moves across the shared-list boundary are copy + delete</td></tr>
+          <tr><td>Priority, notes, due dates, all-day dues</td><td class="support-yes">Yes</td><td>EventKit</td></tr>
+          <tr><td>Time alarms and location (arrive/leave) alarms</td><td class="support-yes">Yes</td><td>EventKit</td></tr>
+          <tr><td>Recurrence with end date or count</td><td class="support-yes">Yes</td><td>EventKit</td></tr>
+          <tr><td>JSON and CSV import/export</td><td class="support-yes">Yes</td><td>Round-trips tags and location alarms</td></tr>
+          <tr><td>List sections</td><td class="support-no">No</td><td></td></tr>
+          <tr><td>Smart lists</td><td class="support-no">No</td><td></td></tr>
+          <tr><td>Image attachments</td><td class="support-no">No</td><td></td></tr>
+          <tr><td>Templates</td><td class="support-no">No</td><td></td></tr>
+          <tr><td>MCP server</td><td class="support-no">No</td><td>CLI with JSON output and an installable agent skill instead</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -282,6 +316,13 @@ mkdir -p ~/.local/bin &amp;&amp; mv rem ~/.local/bin/rem</code>
         <summary class="faq-question">Why is rem faster than AppleScript?</summary>
         <div class="faq-answer">
           <p>rem uses <a href="https://github.com/BRO3886/go-eventkit">go-eventkit</a>, which bridges directly to Apple's EventKit framework via cgo and Objective-C, the same API that Reminders.app uses internally. This means direct in-process memory access to the reminder store, with no IPC overhead. AppleScript sends one Apple Event per property per reminder across a process boundary, which adds up to 60+ seconds for a large list. rem does the same operation in 130ms, a 462× speedup.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">Does rem support tags, subtasks, and sections?</summary>
+        <div class="faq-answer">
+          <p>rem supports native tags, subtasks (one level deep), flagged reminders, the URL field, and shared lists through Apple's private ReminderKit framework, plus location alarms and recurrence through EventKit. List sections, smart lists, image attachments, and templates are not supported.</p>
         </div>
       </details>
 

@@ -8,7 +8,31 @@
 - Install script: curl -fsSL https://rem.sidv.dev/install | bash
 - Go install: go install github.com/BRO3886/rem/cmd/rem@latest
 - License: MIT
-- Author: Siddharth Verma (https://sidv.dev)
+- Author: Siddhartha Varma (https://sidv.dev)
+
+## Feature support
+
+rem uses public EventKit for core reminder and list operations, and Apple's private ReminderKit framework for the fields EventKit does not expose (tags, subtasks, flagged, the URL field, and shared-list state).
+
+Supported:
+- Create, update, complete, delete reminders (EventKit)
+- Create, rename, delete lists (EventKit)
+- Tags (#hashtags stored as real Reminders.app tags) (ReminderKit)
+- Subtasks (one level deep, same list) (ReminderKit)
+- Flagged (ReminderKit)
+- URL field shown in Reminders.app (ReminderKit)
+- Shared lists (ReminderKit; moves across the shared-list boundary are copy + delete)
+- Priority, notes, due dates, all-day dues (EventKit)
+- Time alarms and location (arrive/leave) alarms (EventKit)
+- Recurrence with end date or count (EventKit)
+- JSON and CSV import/export (Round-trips tags and location alarms)
+
+Not supported:
+- List sections
+- Smart lists
+- Image attachments
+- Templates
+- MCP server (CLI with JSON output and an installable agent skill instead)
 
 ## Documentation
 
@@ -27,3 +51,4 @@
 - Can rem output JSON for scripts? Yes. Every command supports `-o json`, and `rem export` writes JSON or CSV.
 - How do I add rem to an AI coding agent? Run `rem skills install`. It supports Claude Code, Codex CLI, and OpenClaw.
 - How does rem compare with AppleScript? rem calls EventKit in process through go-eventkit, avoiding Apple Event IPC. A large list that takes 60+ seconds in AppleScript completes in about 130ms.
+- Does rem support tags, subtasks, and sections? rem supports native tags, subtasks (one level deep), flagged reminders, the URL field, and shared lists through Apple's private ReminderKit framework, plus location alarms and recurrence through EventKit. List sections, smart lists, image attachments, and templates are not supported.

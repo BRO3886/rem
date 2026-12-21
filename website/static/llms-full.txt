@@ -32,6 +32,31 @@ mkdir -p ~/.local/bin && mv rem ~/.local/bin/rem
 # Use rem-darwin-amd64.tar.gz for Intel Macs
 
 
+## Feature support
+
+rem uses public EventKit for core reminder and list operations, and Apple's private ReminderKit framework for the fields EventKit does not expose (tags, subtasks, flagged, the URL field, and shared-list state).
+
+Supported:
+- Create, update, complete, delete reminders (EventKit)
+- Create, rename, delete lists (EventKit)
+- Tags (#hashtags stored as real Reminders.app tags) (ReminderKit)
+- Subtasks (one level deep, same list) (ReminderKit)
+- Flagged (ReminderKit)
+- URL field shown in Reminders.app (ReminderKit)
+- Shared lists (ReminderKit; moves across the shared-list boundary are copy + delete)
+- Priority, notes, due dates, all-day dues (EventKit)
+- Time alarms and location (arrive/leave) alarms (EventKit)
+- Recurrence with end date or count (EventKit)
+- JSON and CSV import/export (Round-trips tags and location alarms)
+
+Not supported:
+- List sections
+- Smart lists
+- Image attachments
+- Templates
+- MCP server (CLI with JSON output and an installable agent skill instead)
+
+
 ## Commands (all 20)
 
 rem add "title" [--due DATE] [--all-day] [--priority high|medium|low|none] [--list NAME] [--notes TEXT] [--url URL] [-F/--flagged] [-t/--tags TAGS] [-r/--remind-me DURATION] [--silent] [--location "LAT,LNG"] [--radius METERS] [--on-arrive|--on-leave] [--repeat PATTERN] [--repeat-until DATE|--repeat-count N] [-i]

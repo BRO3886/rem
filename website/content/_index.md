@@ -1,6 +1,6 @@
 ---
 title: "rem — CLI for Apple Reminders"
-description: "rem is a fast command-line interface for Apple Reminders. Built with Go and EventKit via cgo, it reads and writes reminders in under 200ms. Supports natural language dates, JSON/CSV export, interactive mode, and AI agent skills for Claude Code, Codex, and OpenClaw. 1.5k+ downloads."
+description: "rem is a fast CLI for Apple Reminders on macOS. Native tags, subtasks, flags, shared lists, natural-language dates, JSON/CSV export, and AI agent skills, with sub-200ms reads and writes. 1.5k+ downloads."
 keywords:
   - rem CLI macOS Reminders
   - macOS Reminders command line

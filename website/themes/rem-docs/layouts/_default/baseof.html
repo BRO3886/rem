@@ -72,7 +72,7 @@
       "programmingLanguage": "Go",
       "softwareVersion": "{{ .Site.Params.version }}",
       "isAccessibleForFree": true,
-      "description": "rem is a macOS Reminders CLI built with Go and EventKit. Sub-200ms reads and writes, natural language dates, interactive mode, JSON/CSV export, and AI agent skills. Install with: curl -fsSL https://rem.sidv.dev/install | bash. Downloaded 1.5k+ times.",
+      "description": "rem is an Apple Reminders CLI for macOS built with Go, EventKit, and Apple's private ReminderKit framework. Sub-200ms reads and writes, native tags, subtasks, flags, shared lists, location alarms, natural language dates, interactive mode, JSON/CSV export, and AI agent skills. Install with: curl -fsSL https://rem.sidv.dev/install | bash. Downloaded 1.5k+ times.",
       "author": {
         "@type": "Person",
         "name": "{{ .Site.Params.author }}",
@@ -89,6 +89,13 @@
         "Sub-200ms reads and writes via EventKit",
         "Natural language date parsing",
         "Full CRUD for reminders and lists",
+        "Native Reminders.app tags",
+        "Subtasks (one level deep)",
+        "Flagged reminders",
+        "URL field shown in Reminders.app",
+        "Shared list support",
+        "Location (arrive/leave) alarms",
+        "Recurrence with end date or count",
         "JSON and CSV import/export",
         "Interactive terminal mode",
         "AI agent skill distribution",
@@ -126,6 +133,14 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "rem uses go-eventkit, which bridges directly to Apple's EventKit framework via cgo and Objective-C. This means direct in-process memory access to the reminder store with no IPC overhead. AppleScript sends one Apple Event per property per reminder across a process boundary, which takes 60+ seconds for a large list. rem completes the same operation in 130ms — a 462x speedup."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does rem support tags, subtasks, and sections?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "rem supports native tags, subtasks (one level deep), flagged reminders, the URL field, and shared lists through Apple's private ReminderKit framework, plus location alarms and recurrence through EventKit. List sections, smart lists, image attachments, and templates are not supported."
         }
       },
       {

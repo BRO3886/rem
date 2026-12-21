@@ -20,6 +20,29 @@
 - **Powered by [go-eventkit](https://github.com/BRO3886/go-eventkit)** — use the same library directly for programmatic Go access
 - **Shell completions** — bash, zsh, fish
 
+## Feature support
+
+rem uses public EventKit for core reminder and list operations, and Apple's private ReminderKit framework for the fields EventKit does not expose.
+
+| Feature | Supported | Notes |
+|---------|-----------|-------|
+| Create, update, complete, delete reminders | Yes | EventKit |
+| Create, rename, delete lists | Yes | EventKit |
+| Tags (#hashtags stored as real Reminders.app tags) | Yes | ReminderKit |
+| Subtasks (one level deep, same list) | Yes | ReminderKit |
+| Flagged | Yes | ReminderKit |
+| URL field shown in Reminders.app | Yes | ReminderKit |
+| Shared lists | Yes | ReminderKit; moves across the shared-list boundary are copy + delete |
+| Priority, notes, due dates, all-day dues | Yes | EventKit |
+| Time alarms and location (arrive/leave) alarms | Yes | EventKit |
+| Recurrence with end date or count | Yes | EventKit |
+| JSON and CSV import/export | Yes | Round-trips tags and location alarms |
+| List sections | No |  |
+| Smart lists | No |  |
+| Image attachments | No |  |
+| Templates | No |  |
+| MCP server | No | CLI with JSON output and an installable agent skill instead |
+
 ## Installation
 
 ### Homebrew
@@ -376,6 +399,8 @@ See [Performance docs](https://rem.sidv.dev/docs/performance/) for the full opti
 **What is rem?** rem is an open-source command-line interface for macOS Reminders, written in Go. It reads and writes reminders in under 200ms through Apple's EventKit framework.
 
 **How do I install rem?** Run `brew tap BRO3886/tap && brew install rem-cli`, or `curl -fsSL https://rem.sidv.dev/install | bash`, or `go install github.com/BRO3886/rem/cmd/rem@latest`.
+
+**Does rem support tags, subtasks, and sections?** rem supports native tags, subtasks (one level deep), flagged reminders, the URL field, and shared lists through Apple's private ReminderKit framework, plus location alarms and recurrence through EventKit. List sections, smart lists, image attachments, and templates are not supported.
 
 **Does rem work with iCloud Reminders?** Yes. rem accesses everything synced to your local macOS Reminders store, including iCloud lists, local lists, and other accounts configured in Reminders.app.
 

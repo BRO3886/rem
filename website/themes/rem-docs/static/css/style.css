@@ -530,6 +530,50 @@ code {
   font-size: 0.8em;
 }
 
+/* --- Feature support --- */
+.support {
+  padding: 0 2rem 6rem;
+}
+
+.support-table-wrap {
+  overflow-x: auto;
+}
+
+.support-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  border: 1px solid var(--table-border);
+}
+
+.support-table th {
+  text-align: left;
+  font-weight: 600;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--table-border);
+  background: var(--bg-secondary);
+}
+
+.support-table td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--table-border);
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+
+.support-table tr:nth-child(even) td {
+  background: var(--table-stripe);
+}
+
+.support-table td:first-child {
+  color: var(--text-primary);
+}
+
+.support-table .support-yes {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 /* --- FAQ Section --- */
 .faq-section {
   padding: 4rem 2rem 2rem;
